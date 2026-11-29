@@ -733,6 +733,7 @@
           '<button type="button" class="acct-textbtn" id="acctSignOut">Sign out</button>' +
         '</header>' +
 
+        idNotice(me) +
         qrCard(me, 0) +
         tierCard(me) +
 
@@ -820,6 +821,7 @@
     bindHistory(history, me);
     bindInvite();
     bindBadges(me);
+    bindIdNotice(me);
     fillQr(me);
     fillAvatar(me);
     document.getElementById('acctSignOut').addEventListener('click', function () {
@@ -1680,7 +1682,7 @@
     if (me.idStatus !== 'rejected') return '';
     return '<section class="acct-idnotice acct-rise">' +
       '<span class="acct-idnotice-icon" aria-hidden="true">' + ICON.idcard + '</span>' +
-      '<div><b>We couldn\u2019t accept your ID</b><span>' + esc(me.idNote ? me.idNote + '. ' : '') + 'Please send a new photo so we can turn on your Rewards.</span></div>' +
+      '<div><b>We couldn\u2019t accept your ID</b><span>' + esc(me.idNote ? me.idNote + '. ' : '') + 'Please send a new photo so we can ' + (me.locked ? 'turn on your Rewards' : 'ship your orders') + '.</span></div>' +
       '<button type="button" class="acct-small-btn" data-resend-id>Send a new photo</button>' +
     '</section>';
   }
@@ -2504,7 +2506,7 @@
     }
     // Partway up the prizes: two ready, one next, one locked.
     if (mode === 'climb') { var cl = JSON.parse(JSON.stringify(SAMPLE)); cl.balance = 240; return renderDash(cl, { preview: true }); }
-    if (mode === 'rejected') { var r = JSON.parse(JSON.stringify(SAMPLE)); r.idStatus = 'rejected'; r.idNote = 'The name doesn’t match your account'; return renderLocked(r, { preview: true }); }
+    if (mode === 'rejected') { var r = JSON.parse(JSON.stringify(SAMPLE)); r.idStatus = 'rejected'; r.idNote = 'The name doesn’t match your account'; return (closed() ? renderLocked : renderDash)(r, { preview: true }); }
     renderDash(SAMPLE, { preview: true });
   }
 
