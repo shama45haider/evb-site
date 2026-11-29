@@ -194,7 +194,7 @@
   // Why they can't ship, and what to do about it.
   function noShipText() {
     var r = state.member.check && state.member.check.reason;
-    if (r === 'id_rejected') return 'We couldn\u2019t accept the ID on your account, so for now orders are pickup only. Send a new photo from your account to get shipping.';
+    if (r === 'id_rejected') return 'Further verification is required on your ID, so for now orders are pickup only. Check your email for details, or send a new photo from your account to get shipping.';
     if (r === 'no_id') return 'Add a photo of your ID to your account to get orders shipped: we ship only to the address on it. Pickup works now.';
     return 'We couldn\u2019t read the address on your ID yet. Send a clearer photo from your account, or call us at ' + CFG.business.phone + '. Pickup works now.';
   }

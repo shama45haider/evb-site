@@ -5,7 +5,7 @@
  * not. Everything about the member comes from one call, member_me() (panel
  * migration 0069), which only ever answers about the signed-in member.
  *
- * ?preview, ?preview=signin|code|welcome|empty|climb|match renders sample data without
+ * ?preview, ?preview=signin|code|welcome|empty|climb|failed renders sample data without
  * touching Supabase — for checking the design before accounts go live.
  */
 (function () {
@@ -159,6 +159,7 @@
     image: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5L5 20"/></svg>',
     idcard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4"/><path d="M14 10h5M14 13h4"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+    shieldAlert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M12 8.5v4.5M12 16.2v.01"/></svg>',
     shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
     crown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5z"/><path d="M5 21h14"/></svg>',
@@ -1682,7 +1683,7 @@
     if (me.idStatus !== 'rejected') return '';
     return '<section class="acct-idnotice acct-rise">' +
       '<span class="acct-idnotice-icon" aria-hidden="true">' + ICON.idcard + '</span>' +
-      '<div><b>We couldn\u2019t accept your ID</b><span>' + esc(me.idNote ? me.idNote + '. ' : '') + 'Please send a new photo so we can ' + (me.locked ? 'turn on your Rewards' : 'ship your orders') + '.</span></div>' +
+      '<div><b>Further Verification Required</b><span>' + esc(me.idNote ? me.idNote + '. ' : '') + 'Send a new photo so we can ' + (me.locked ? 'turn on your Rewards' : 'ship your orders') + ', or call us at ' + esc(biz.phone) + '.</span></div>' +
       '<button type="button" class="acct-small-btn" data-resend-id>Send a new photo</button>' +
     '</section>';
   }
@@ -1690,31 +1691,32 @@
   /* ------------------------------------------------------------ sign-up steps */
 
   // After the emailed code, a new member goes through: profile photo
-  // (optional), name, date of birth, a photo of their ID, the address read
-  // off it (online orders ship only there — panel migration 0075), done. Each step
-  // saves on its own (panel migration 0073), so leaving halfway resumes at
-  // the first step still missing. On phones it's full screen.
+  // (optional), name, date of birth, a photo of their ID (required), the
+  // address read off it (online orders ship only there — panel migration
+  // 0075), done. Each step saves on its own (panel migration 0073), so leaving
+  // halfway resumes at the first step still missing. On phones it's full
+  // screen. Each step has its own colour (.acct-ob--photo and so on).
   //
   // Photos are shrunk and re-encoded as JPEG in the browser before upload:
   // smaller files, and the phone's location data doesn't go with them.
   //
-  // Checked by itself (panel migrations 0082, 0084): "Yes, that's my address"
-  // asks member_confirm_id, which verifies the ID when the name, birthday,
-  // expiry and address on it all check out, and otherwise rejects it with the
-  // reason — nobody checks IDs by hand. And between birthday and ID, if exactly one shop customer has
-  // the name and birthday they typed, "Is this you?" asks for the number on
-  // the ID they showed us; a match verifies them without a photo.
+  // Checked by itself, and only for one thing (panel migrations 0082, 0084,
+  // 0105): does the name on the ID match the name they signed up with? The
+  // panel answers that when it reads the photo. No: a "Further Verification
+  // Required" pop-up, and an email with more details. Yes: "Yes, that's my
+  // address" asks member_confirm_id, which verifies the ID.
 
-  var OB_STEPS = ['photo', 'name', 'birth', 'match', 'id', 'address', 'done'];
-  // The progress bar's four: "Is this you?" and the address count as the ID step.
+  var OB_STEPS = ['photo', 'name', 'birth', 'id', 'address', 'done'];
+  // The progress bar's four: the address counts as the ID step.
   var OB_BAR = ['photo', 'name', 'birth', 'id'];
+  var OB_LABELS = { photo: 'Photo', name: 'Name', birth: 'Birthday', id: 'ID' };
   var OB_SKIP_PHOTO = 'evb_ob_skip_photo';
 
   function obFirstStep(me) {
     if (!me.avatarPath && !ss(OB_SKIP_PHOTO) && !me.fullName) return 'photo';
     if (!me.fullName) return 'name';
     if (!me.dateOfBirth) return 'birth';
-    if (!me.idStatus || me.idStatus === 'none') return 'match';
+    if (!me.idStatus || me.idStatus === 'none') return 'id';
     // Sent the photo but left before saying whether the address is right.
     if (me.idStatus === 'submitted' && !me.onboarded) return 'address';
     return 'done';
@@ -1782,7 +1784,9 @@
   }
 
   // Has Gemini read the ID (the panel's /api/member-id/read)? Resolves
-  // { address, nameMatch, message } or rejects with a message to show.
+  // { address, nameMatch, message, verification } or rejects with a message to
+  // show. verification is { required: true, emailed } when the name check
+  // failed.
   function readId() {
     return panelPost('/api/member-id/read', null, 'Our ID reader is busy. Try again in a minute.')
       .catch(function (e) {
@@ -1791,11 +1795,46 @@
       });
   }
 
-  // "Is this you?" (the panel's /api/member-id/shop-match). Without a number:
-  // { status: 'found' | 'none' }. With one: 'linked' (+ address, expired),
-  // 'wrong' (+ triesLeft), 'locked' or 'none'.
-  function shopMatch(idNumber) {
-    return panelPost('/api/member-id/shop-match', idNumber == null ? {} : { idNumber: idNumber }, 'Something went wrong. Try again.');
+  function needsMore(j) { return !!(j && j.verification && j.verification.required); }
+
+  // How they hear more. emailed false = the panel couldn't send it, so don't
+  // promise it.
+  function moreDetails(me, emailed) {
+    return emailed === false
+      ? 'We couldn’t send you an email just now. Call us at <a href="' + esc(biz.phoneHref) + '">' + esc(biz.phone) + '</a> or write to <a href="mailto:' + esc(biz.email) + '">' + esc(biz.email) + '</a> for more details.'
+      : 'You’ll receive an email with more details' + (me.email ? ' at <b>' + esc(me.email) + '</b>' : '') + '.';
+  }
+
+  // The "Further Verification Required" pop-up. A <dialog>, so it sits above
+  // the full-screen steps and keeps the keyboard inside it.
+  function verifyPopup(me, emailed, onOk, onRetake) {
+    var old = document.getElementById('acctPop');
+    if (old) old.remove();
+    var d = document.createElement('dialog');
+    d.id = 'acctPop';
+    d.className = 'acct-pop';
+    d.setAttribute('role', 'alertdialog');
+    d.setAttribute('aria-labelledby', 'acctPopTitle');
+    d.setAttribute('aria-describedby', 'acctPopText');
+    d.innerHTML =
+      '<span class="acct-pop-icon" aria-hidden="true">' + ICON.shieldAlert + '</span>' +
+      '<h2 id="acctPopTitle">Further Verification Required</h2>' +
+      '<div id="acctPopText">' +
+        '<p>We couldn’t match the name on your ID to <b>' + esc(me.fullName || 'the name on your account') + '</b>.</p>' +
+        '<p>' + moreDetails(me, emailed) + '</p>' +
+      '</div>' +
+      '<button type="button" class="evb-btn evb-btn--primary acct-btn" data-pop-ok autofocus>Got it</button>' +
+      '<button type="button" class="acct-link acct-pop-alt" data-pop-retake>Send a new photo</button>';
+    document.body.appendChild(d);
+    var done = function (next) {
+      return function () { d.close(); d.remove(); if (next) next(); };
+    };
+    d.querySelector('[data-pop-ok]').addEventListener('click', done(onOk));
+    d.querySelector('[data-pop-retake]').addEventListener('click', done(onRetake));
+    // Escape closes it; the step underneath offers the same two buttons.
+    d.addEventListener('close', function () { d.remove(); });
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    push('account_id_further_verification', {});
   }
 
   function panelPost(path, body, busyMessage) {
@@ -1838,7 +1877,7 @@
 
   function startOnboarding(me, opts) {
     opts = opts || {};
-    var state = { me: me, step: opts.step || obFirstStep(me), dir: 'next', only: !!opts.only, optIn: !!me.marketingOptIn, previewMatch: !!opts.previewMatch };
+    var state = { me: me, step: opts.step || obFirstStep(me), dir: 'next', only: !!opts.only, optIn: !!me.marketingOptIn, previewFail: !!opts.previewFail };
     document.documentElement.classList.add('acct-ob-open');
     obRender(state);
   }
@@ -1847,21 +1886,42 @@
     document.documentElement.classList.remove('acct-ob-open');
   }
 
+  // The coloured block at the top of a step: icon, where they are, the question.
+  function obHead(icon, eyebrow, title, sub) {
+    return '<header class="acct-ob-head">' +
+        '<span class="acct-ob-headicon" aria-hidden="true">' + icon + '</span>' +
+        '<div>' +
+          (eyebrow ? '<p class="acct-ob-eyebrow">' + eyebrow + '</p>' : '') +
+          '<h1 class="acct-ob-title">' + title + '</h1>' +
+        '</div>' +
+        (sub ? '<p class="acct-ob-sub">' + sub + '</p>' : '') +
+      '</header>';
+  }
+
+  // The four steps by name. A finished one is a button back to it.
+  function obStepper(at, canGo) {
+    var icons = { photo: ICON.camera, name: ICON.user, birth: ICON.cake, id: ICON.idcard };
+    return '<ol class="acct-ob-progress" aria-label="Step ' + (at + 1) + ' of 4">' + OB_BAR.map(function (s, i) {
+      var inner = '<i aria-hidden="true">' + (i < at ? ICON.check : icons[s]) + '</i><small>' + OB_LABELS[s] + '</small>';
+      return '<li class="acct-ob--' + s + (i < at ? ' is-done' : i === at ? ' is-now' : '') + '"' + (i === at ? ' aria-current="step"' : '') + '>' +
+        (i < at && canGo ? '<button type="button" data-step="' + s + '" aria-label="Back to ' + OB_LABELS[s] + '">' + inner + '</button>' : '<span>' + inner + '</span>') +
+      '</li>';
+    }).join('') + '</ol>';
+  }
+
   function obRender(state) {
     var step = state.step;
-    var steps = OB_BAR;
-    // "Is this you?" and checking the address are part of the ID step.
-    var at = steps.indexOf(step === 'address' || step === 'match' ? 'id' : step);
+    // Checking the address is part of the ID step.
+    var at = OB_BAR.indexOf(step === 'address' ? 'id' : step);
+    var count = 'Step ' + (at + 1) + ' of 4';
     var rd = state.read || { status: 'loading' };
-    var mt = state.match || { status: 'loading' };
     var me = state.me;
+    var tone = step === 'address' ? 'id' : step;
     var body = '';
 
     if (step === 'photo') {
       body =
-        '<p class="acct-ob-eyebrow">Your profile</p>' +
-        '<h1 class="acct-ob-title">Add a profile photo</h1>' +
-        '<p class="acct-ob-sub">Optional. Helps us know you at the counter.</p>' +
+        obHead(ICON.camera, state.only ? 'Your profile' : count + ' · Optional', 'Add a profile photo', 'Helps us know you at the counter.') +
         '<div class="acct-ob-avatar" id="obAvatar">' + ICON.user + '</div>' +
         '<div class="acct-ob-pickers">' +
           '<label class="acct-ob-pick">' + ICON.camera + '<span>Take a selfie</span><input type="file" accept="image/*" capture="user" data-pick></label>' +
@@ -1869,44 +1929,18 @@
         '</div>';
     } else if (step === 'name') {
       body =
-        '<p class="acct-ob-eyebrow">About you</p>' +
-        '<h1 class="acct-ob-title">What’s your name?</h1>' +
-        '<p class="acct-ob-sub">As it appears on your ID.</p>' +
+        obHead(ICON.user, state.only ? 'About you' : count, 'What’s your name?', 'Type it exactly as your ID shows it. We check that the two match.') +
         '<label class="acct-label" for="obName">Full name</label>' +
         '<input class="acct-input acct-ob-input" id="obName" autocomplete="name" autocapitalize="words" maxlength="120" placeholder="First and last name" value="' + esc(me.fullName || '') + '">';
     } else if (step === 'birth') {
       body =
-        '<p class="acct-ob-eyebrow">About you</p>' +
-        '<h1 class="acct-ob-title">When’s your birthday?</h1>' +
-        '<p class="acct-ob-sub">To match your ID.</p>' +
+        obHead(ICON.cake, count, 'When’s your birthday?', 'For your birthday bonus points.') +
         '<label class="acct-label" for="obBirth">Date of birth</label>' +
         '<input class="acct-input acct-ob-input" id="obBirth" type="date" autocomplete="bday" min="' + isoDaysAgo(120) + '" max="' + isoDaysAgo(13) + '" value="' + esc(me.dateOfBirth || '') + '">' +
         '<p class="acct-ob-age" id="obAge" aria-live="polite"></p>';
-    } else if (step === 'match') {
-      body =
-        '<p class="acct-ob-eyebrow">Verify it’s you</p>' +
-        (mt.status === 'loading'
-          ? '<h1 class="acct-ob-title">One moment…</h1>' +
-            '<div class="acct-ob-addr is-loading" aria-hidden="true"><span class="acct-spin"></span></div>'
-          : mt.status === 'number'
-            ? '<h1 class="acct-ob-title">Type your ID number</h1>' +
-              '<p class="acct-ob-sub">From the license, state ID or passport you showed us in the shop.</p>' +
-              '<label class="acct-label" for="obIdNumber">ID number</label>' +
-              '<input class="acct-input acct-ob-input" id="obIdNumber" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="e.g. 123 456 789">' +
-              '<p class="acct-ob-private">' + ICON.key + 'We only check that it matches. It isn’t saved.</p>'
-            : '<h1 class="acct-ob-title">Is this you?</h1>' +
-              '<p class="acct-ob-sub">You’ve shown us your ID in the shop before.</p>' +
-              '<div class="acct-ob-match">' +
-                '<span>We have a customer named</span>' +
-                '<b>' + esc(me.fullName || '') + '</b>' +
-                '<span>born ' + esc(date(me.dateOfBirth + 'T12:00:00')) + '</span>' +
-              '</div>' +
-              '<p class="acct-ob-private">' + ICON.shield + 'If it’s you, no ID photo needed.</p>');
     } else if (step === 'id') {
       body =
-        '<p class="acct-ob-eyebrow">Verify it’s you</p>' +
-        '<h1 class="acct-ob-title">Take a photo of your ID</h1>' +
-        '<p class="acct-ob-sub">License, state ID or passport.</p>' +
+        obHead(ICON.idcard, state.only ? 'Verify it’s you' : count + ' · Required', 'Take a photo of your ID', 'Driver’s license, state ID or passport.') +
         (state.idNote ? '<p class="acct-ob-warn">' + esc(state.idNote) + '</p>' : '') +
         '<div class="acct-ob-match">' +
           '<span>The name on your ID has to match</span>' +
@@ -1925,63 +1959,60 @@
         '</div>' +
         '<p class="acct-ob-private">' + ICON.key + 'Private. Only our managers can see it.</p>';
     } else if (step === 'address') {
+      if (rd.status === 'failed') tone = 'alert';
       body =
-        '<p class="acct-ob-eyebrow">Verify it’s you</p>' +
-        (rd.status === 'loading'
-          ? '<h1 class="acct-ob-title">Reading your ID…</h1>' +
-            '<p class="acct-ob-sub">A few seconds.</p>' +
+        rd.status === 'loading'
+          ? obHead(ICON.idcard, 'Checking your ID', 'Reading your ID…', 'A few seconds.') +
             '<div class="acct-ob-addr is-loading" aria-hidden="true"><span class="acct-spin"></span></div>'
+          : rd.status === 'failed'
+            ? obHead(ICON.shieldAlert, 'Your ID', 'Further Verification Required', moreDetails(me, rd.emailed))
           : rd.status === 'ok' && state.addrNo
-            ? '<h1 class="acct-ob-title">Read wrong, or have you moved?</h1>' +
+            ? obHead(ICON.pin, 'Your address', 'Read wrong, or have you moved?', 'Misread? Retake the photo. Moved? Tap “I’ve moved”.') +
               '<div class="acct-ob-addr">' + ICON.pin + '<p>' + addressLines(rd.address) + '</p></div>' +
-              '<p class="acct-ob-sub">Misread? Retake the photo. Moved? Tap “I’ve moved”.</p>' +
               '<p class="acct-ob-private">' + ICON.truck + 'Orders ship only to your ID address. To ship elsewhere, email <a href="mailto:' + esc(biz.email) + '">' + esc(biz.email) + '</a>.</p>'
           : rd.status === 'ok'
-            ? '<h1 class="acct-ob-title">' + (rd.shop ? 'Is this still your address?' : 'Is this your address?') + '</h1>' +
-              '<p class="acct-ob-sub">' + (rd.shop ? 'From the ID we scanned in the shop.' : 'Read from your ID.') + ' Orders ship only here.</p>' +
+            ? obHead(ICON.pin, 'Last check', 'Is this your address?', 'Read from your ID. Orders ship only here.') +
               '<div class="acct-ob-addr">' + ICON.pin + '<p>' + addressLines(rd.address) + '</p></div>' +
-              (rd.nameMatch === 'mismatch'
-                ? '<p class="acct-ob-warn">The name on your ID doesn’t match <b>' + esc(me.fullName || '') + '</b>, so it won’t pass. Misread? Retake the photo.</p>' : '') +
               '<p class="acct-ob-private">' + ICON.truck + 'Moved? Tap “No, that’s not my address”.</p>'
-            : '<h1 class="acct-ob-title">' + (rd.status === 'error' ? 'We couldn’t check your ID' : 'We couldn’t read your address') + '</h1>' +
-              '<p class="acct-ob-sub">' + esc(rd.message || 'Retake it flat, in good light, with the whole card showing.') + '</p>' +
-              '<p class="acct-ob-private">' + ICON.truck + 'You can skip and pick up in the shop. Shipping needs your ID address.</p>');
+            : obHead(ICON.idcard, 'Your ID', rd.status === 'error' ? 'We couldn’t check your ID' : 'We couldn’t read your address',
+                esc(rd.message || 'Retake it flat, in good light, with the whole card showing.')) +
+              '<p class="acct-ob-private">' + ICON.truck + 'You can carry on and pick up in the shop. Shipping needs your ID address.</p>';
     } else {
+      var verified = state.verified || me.idStatus === 'verified';
+      var held = !verified && me.idStatus === 'rejected';
+      tone = held ? 'alert' : 'done';
       body =
         '<div class="acct-ob-done">' +
-          '<span class="acct-ob-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></span>' +
-          '<h1 class="acct-ob-title">You’re all set' + (me.fullName ? ', ' + esc(firstName(me.fullName)) : '') + '</h1>' +
-          '<p class="acct-ob-sub">' + (state.verified || me.idStatus === 'verified'
+          (held
+            ? '<span class="acct-ob-hold" aria-hidden="true">' + ICON.shieldAlert + '</span>'
+            : '<span class="acct-ob-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></span>') +
+          '<h1 class="acct-ob-title">' + (held ? 'Almost there' : 'You’re all set') + (me.fullName ? ', ' + esc(firstName(me.fullName)) : '') + '</h1>' +
+          '<p class="acct-ob-sub">' + (verified
             ? 'Your ID checked out. Rewards are on.'
-            : state.rejectNote != null
-              ? 'Rewards are on, but your ID didn’t pass' + (state.rejectNote ? ': ' + esc(state.rejectNote) : '') + '. Send a new one from your account to ship orders.'
-              : 'Rewards are on. Add your ID from your account to ship orders.') + '</p>' +
+            : held
+              ? '<b>Further verification required.</b> ' + (state.failed ? moreDetails(me, state.emailed) : 'Send a new photo from your account page.') + ' Rewards are on, and you can pick up orders in the shop.'
+              : 'Rewards are on. Your ID is sent, but we haven’t finished checking it.') + '</p>' +
           '<label class="acct-check"><input type="checkbox" id="obOptIn"' + (state.optIn ? ' checked' : '') + '> Email me new arrivals and members-only deals.</label>' +
         '</div>';
     }
 
     var primary = step === 'photo' ? 'Continue' : step === 'id' ? 'Send my ID'
       : step === 'done' ? (ss(NEXT_KEY) ? 'Continue to checkout' : 'Go to my account')
-      : step === 'match' ? (mt.status === 'number' ? 'Check my number' : mt.status === 'loading' ? 'One moment…' : 'Yes, that’s me')
-      : step === 'address' ? (rd.status === 'ok' ? (state.addrNo ? 'Retake the photo' : 'Yes, that’s my address') : rd.status === 'loading' ? 'Reading…' : rd.status === 'error' ? 'Try again' : 'Retake the photo')
+      : step === 'address' ? (rd.status === 'ok' ? (state.addrNo ? 'Retake the photo' : 'Yes, that’s my address') : rd.status === 'loading' ? 'Reading…' : rd.status === 'error' ? 'Try again' : rd.status === 'failed' ? 'Got it' : 'Retake the photo')
       : 'Continue';
-    var alt = step === 'match' ? (mt.status === 'found' ? 'No, that’s not me' : mt.status === 'number' ? 'Send a photo of my ID instead' : '')
-      : step === 'address' && rd.status !== 'loading'
-        ? (rd.status !== 'ok' ? 'Skip for now' : state.addrNo ? 'I’ve moved' : 'No, that’s not my address')
-        : '';
+    var alt = step === 'address' && rd.status !== 'loading'
+      ? (rd.status === 'failed' ? 'Send a new photo' : rd.status === 'error' ? 'Finish later' : rd.status !== 'ok' ? 'Continue without shipping' : state.addrNo ? 'I’ve moved' : 'No, that’s not my address')
+      : '';
     var canBack = !state.only && at > 0 && step !== 'done';
 
     render(
-      '<div class="acct-ob" role="dialog" aria-modal="true" aria-label="Set up your account">' +
+      '<div class="acct-ob acct-ob--' + tone + '" role="dialog" aria-modal="true" aria-label="Set up your account">' +
         '<div class="acct-ob-top">' +
           (canBack ? '<button type="button" class="acct-ob-back" id="obBack" aria-label="Back">' + ICON.back + '</button>'
             : state.only ? '<button type="button" class="acct-ob-back" id="obClose" aria-label="Close">' + ICON.close + '</button>'
             : '<span class="acct-ob-back-space"></span>') +
-          (step !== 'done' && !state.only
-            ? '<div class="acct-ob-progress" aria-label="Step ' + (at + 1) + ' of 4">' + steps.map(function (s, i) {
-                return '<span class="' + (i < at ? 'is-done' : i === at ? 'is-now' : '') + '"></span>';
-              }).join('') + '</div><span class="acct-ob-count">' + (at + 1) + '/4</span>'
-            : '<span></span><span></span>') +
+          (step !== 'done' && !state.only ? obStepper(at, true) : '<span></span>') +
+          '<span class="acct-ob-back-space"></span>' +
         '</div>' +
         '<form class="acct-ob-body acct-ob-in-' + state.dir + '" id="obForm" novalidate>' +
           body +
@@ -2011,62 +2042,75 @@
         ? e.message : friendly(e);
     }
 
+    function retake() { state.read = null; state.addrNo = false; go('id', 'back'); }
+    // Done with the "Further Verification Required" answer: on with sign-up.
+    function carryOn() { state.verified = false; after(); }
+    // member_confirm_id's answer, once it ran.
+    function confirmed(j) {
+      // The name changed since the photo was read: check it again.
+      if (!j.verified && !j.rejected && (j.problems || []).indexOf('unchecked') >= 0) { state.read = null; state.addrNo = false; return obRender(state); }
+      tookIdAnswer(state, j);
+      state.addrNo = false;
+      if (state.verified) push('account_id_auto_verified', {});
+      if (!j.rejected) return after();
+      // Turned down here rather than by the ID read: no email went with it.
+      state.failed = true; state.emailed = false;
+      state.read = { status: 'failed', emailed: false };
+      obRender(state);
+      verifyPopup(me, false, carryOn, retake);
+    }
+
     var back = document.getElementById('obBack');
     if (back) back.addEventListener('click', function () {
-      state.read = null; state.addrNo = false; state.match = null;
+      state.read = null; state.addrNo = false;
       go(step === 'address' ? 'id' : OB_STEPS[at - 1], 'back');
     });
+    Array.prototype.forEach.call(host.querySelectorAll('[data-step]'), function (b) {
+      b.addEventListener('click', function () { state.read = null; state.addrNo = false; go(b.dataset.step, 'back'); });
+    });
     var altBtn = document.getElementById('obAlt');
-
-    // "Is this you?": ask the panel once whether there's a shop customer to
-    // ask about; if not, straight on to the ID photo.
-    if (step === 'match') {
-      if (mt.status === 'loading') next.disabled = true;
-      if (!state.match) {
-        state.match = mt;
-        (!sb ? Promise.resolve({ status: state.previewMatch ? 'found' : 'none' }) : shopMatch())
-          .then(function (j) { return j.status; }, function () { return 'none'; })
-          .then(function (status) {
-            if (state.step !== 'match') return;
-            if (status === 'found') { state.match = { status: 'found' }; push('account_shop_match_found', {}); obRender(state); }
-            else go('id');
-          });
-      }
-      if (altBtn) altBtn.addEventListener('click', function () {
-        if (mt.status === 'found') push('account_shop_match_no', {});
-        state.match = { status: 'skipped' };
-        go('id');
-      });
-    }
 
     if (step === 'address') {
       if (rd.status === 'loading') next.disabled = true;
       if (!state.read) {
         state.read = rd;
-        var read = !sb
-          ? Promise.resolve({ address: { line1: '39 Avenue A', line2: 'Apt 4B', city: 'New York', state: 'NY', postal: '10009' }, nameMatch: 'match' })
-          : readId();
-        read.then(function (j) {
-          state.read = j.address ? { status: 'ok', address: j.address, nameMatch: j.nameMatch } : { status: 'unreadable', message: j.message };
+        var sample = { address: { line1: '39 Avenue A', line2: 'Apt 4B', city: 'New York', state: 'NY', postal: '10009' } };
+        if (state.previewFail) sample.verification = { required: true, emailed: true };
+        state.previewFail = false;
+        (!sb ? Promise.resolve(sample) : readId()).then(function (j) {
+          if (needsMore(j)) {
+            state.failed = true; state.emailed = j.verification.emailed;
+            me.idStatus = 'rejected';
+            state.read = { status: 'failed', emailed: j.verification.emailed };
+            return;
+          }
+          state.read = j.address ? { status: 'ok', address: j.address } : { status: 'unreadable', message: j.message };
           if (j.address) push('account_id_address_read', {});
         }, function (e) {
           state.read = { status: 'error', message: e.message };
-        }).then(function () { if (state.step === 'address') obRender(state); });
+        }).then(function () {
+          if (state.step !== 'address' || !form.isConnected) return;
+          obRender(state);
+          if (state.read.status === 'failed') verifyPopup(me, state.read.emailed, carryOn, retake);
+        });
       }
       if (altBtn) altBtn.addEventListener('click', function () {
-        if (rd.status !== 'ok') { state.verified = false; return after(); }
-        // From the shop record: a photo of the ID with the new address.
-        if (rd.shop) {
-          state.read = null;
-          state.idNote = 'Send a photo of your current ID, with your new address.';
-          return go('id');
+        if (rd.status === 'failed') return retake();
+        if (rd.status === 'error') return carryOn();
+        // The name passed; only the address didn't read.
+        if (rd.status === 'unreadable') {
+          setBusy(altBtn, true, 'One moment…');
+          return confirmId(false).then(function (j) {
+            if (j.failed) { setBusy(altBtn, false, alt); err.textContent = CHECK_FAILED; return; }
+            confirmed(j);
+          });
         }
         if (!state.addrNo) { state.addrNo = true; return obRender(state); }
-        // "I've moved": the ID still counts, checked like any other (0084).
+        // "I've moved": the ID still counts (0084).
         setBusy(altBtn, true, 'One moment…');
         confirmId(true).then(function (j) {
           if (j.failed) { setBusy(altBtn, false, 'I’ve moved'); err.textContent = CHECK_FAILED; return; }
-          tookIdAnswer(state, j); state.addrNo = false; after();
+          confirmed(j);
         });
       });
     }
@@ -2155,34 +2199,6 @@
         setBusy(next, true, 'Saving…');
         return rpc('member_set_birth_date', { p_date_of_birth: v }).then(function () { me.dateOfBirth = v; after(); }, fail);
       }
-      if (step === 'match') {
-        if (mt.status === 'loading') return;
-        if (mt.status !== 'number') { state.match = { status: 'number' }; return obRender(state); }
-        var typed = document.getElementById('obIdNumber').value.replace(/[^A-Za-z0-9]/g, '');
-        if (typed.length < 4) { err.textContent = 'Type the whole number from your ID.'; return; }
-        setBusy(next, true, 'Checking…');
-        var preview = { status: 'linked', expired: false, address: { line1: '39 Avenue A', line2: 'Apt 4B', city: 'New York', state: 'NY', postal: '10009' } };
-        return (!sb ? Promise.resolve(preview) : shopMatch(typed)).then(function (j) {
-          if (j.status === 'wrong') {
-            setBusy(next, false, primary);
-            err.textContent = 'That doesn’t match the ID we have on file. ' +
-              (j.triesLeft === 1 ? '1 try left.' : (j.triesLeft || 0) + ' tries left.');
-            return;
-          }
-          if (j.status === 'linked' && !j.expired) {
-            push('account_shop_match_linked', {});
-            me.idStatus = 'verified';
-            state.verified = true;
-            if (!j.address) return go('done');
-            state.read = { status: 'ok', address: j.address, nameMatch: 'match', shop: true };
-            return go('address');
-          }
-          state.idNote = j.status === 'linked'
-            ? 'The ID we have on file has expired. Send a photo of your current one.'
-            : j.status === 'locked' ? 'That number didn’t match, so send a photo of your ID instead.' : '';
-          go('id');
-        }, fail);
-      }
       if (step === 'id') {
         if (!picked) { err.textContent = 'Take or upload a photo of your ID first.'; return; }
         state.read = null;
@@ -2194,21 +2210,17 @@
       }
       if (step === 'address') {
         if (rd.status === 'loading') return;
+        if (rd.status === 'failed') return carryOn();
         if (rd.status === 'ok' && !state.addrNo) {
-          // The automatic check (panel migrations 0082, 0084) verifies them
-          // here, or rejects the ID with the reason.
+          // The name already passed; this verifies them (panel migration 0084).
           setBusy(next, true, 'One moment…');
           return confirmId(false).then(function (j) {
             if (j.failed) { setBusy(next, false, primary); err.textContent = CHECK_FAILED; return; }
-            tookIdAnswer(state, j);
-            if (state.verified) push('account_id_auto_verified', {});
-            after();
+            confirmed(j);
           });
         }
-        state.read = null;
-        state.addrNo = false;
-        if (rd.status === 'error') return obRender(state);
-        return go('id', 'back');
+        if (rd.status === 'error') { state.read = null; return obRender(state); }
+        return retake();
       }
       // done
       var optIn = document.getElementById('obOptIn').checked;
@@ -2219,7 +2231,14 @@
         push('account_onboarded', {});
         endOnboarding();
         loadMe();
-      }, fail);
+      }, function (e) {
+        // No ID photo on file (panel migration 0105): back to that step.
+        if (/Add a photo of your ID/i.test((e && e.message) || '')) {
+          state.idNote = 'Add a photo of your ID to finish.';
+          return go('id', 'back');
+        }
+        fail(e);
+      });
     });
   }
 
@@ -2388,9 +2407,23 @@
       // it's missing and the sign-up steps have nothing to save to.
       if (me.onboarded === false) startOnboarding(me);
       else if (!me.fullName) startOnboarding(me, { step: 'name', only: true });
-      else if (me.locked) renderLocked(me);
-      else withBonuses(me).then(renderDash);
+      else if (me.locked) { renderLocked(me); checkSentId(me); }
+      else withBonuses(me).then(function (m) { renderDash(m); checkSentId(m); });
     }, function (e) { renderProblem(friendly(e)); });
+  }
+
+  // Sign-up finished while the ID reader was busy: check it now, once a visit.
+  var checkedSentId = false;
+  function checkSentId(me) {
+    if (checkedSentId || !me.onboarded || me.idStatus !== 'submitted') return;
+    checkedSentId = true;
+    readId().then(function (j) {
+      if (!needsMore(j)) return;
+      verifyPopup(me, j.verification.emailed, loadMe, function () {
+        me.idStatus = 'rejected';
+        startOnboarding(me, { step: 'id', only: true });
+      });
+    }, function () {});
   }
 
   // Birthday and invite points (panel 0080). A friend's invite is linked
@@ -2497,7 +2530,7 @@
     if (mode === 'locked') return renderLocked(SAMPLE, { preview: true });
     if (mode === 'signup') return previewAfterCode();
     if (mode === 'address') { var ad = JSON.parse(JSON.stringify(SAMPLE)); return startOnboarding(ad, { step: 'address' }); }
-    if (mode === 'match') { var sm = JSON.parse(JSON.stringify(SAMPLE)); sm.idStatus = 'none'; sm.onboarded = false; return startOnboarding(sm, { step: 'match', previewMatch: true }); }
+    if (mode === 'failed') { var fl = JSON.parse(JSON.stringify(SAMPLE)); fl.onboarded = false; return startOnboarding(fl, { step: 'address', previewFail: true }); }
     if (mode === 'birthday') {
       var bday = JSON.parse(JSON.stringify(SAMPLE));
       bday.bonuses.birthday = { points: 200, level: 'Gold', month: new Date().getMonth() + 1, thisMonth: true, eligible: true, receivedThisYear: true, receivedEver: true };
