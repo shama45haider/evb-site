@@ -164,14 +164,12 @@
     return;
   }
 
-  // While the site's Thanksgiving theme is on (thanksgiving.js on the page),
-  // the stage is autumn: linen, maple leaves drifting down, a wooden table,
-  // the site's turkey by the tag, and leaves instead of confetti for a win.
-  // Take thanksgiving.js off the pages and it is the orange stage again.
-  var TG = !!d.querySelector('script[src*="thanksgiving.js"]');
-  // The maple leaf and colours thanksgiving.js uses.
-  var LEAF = 'M12 1l2 4 4-1-1 4 4 2-3 2 2 3-4 0-1 4-3-3-3 3-1-4-4 0 2-3-3-2 4-2-1-4 4 1z';
-  var LEAF_COLORS = ['#f97316', '#b45309', '#f59e0b', '#ea580c', '#7c2d12'];
+  // While the site's Christmas theme is on (christmas.js on the page), the
+  // stage is a winter night: snow falling, a snowy floor, a tree by the tag,
+  // and snowflakes in the confetti for a win. Take christmas.js off the pages
+  // and it is the orange stage again.
+  var XM = !!d.querySelector('script[src*="christmas.js"]');
+  var FLAKE = 'M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5';
 
   var motion = !!(Element.prototype.animate) &&
     !(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -216,18 +214,24 @@
     '.evbmb-row{position:relative;z-index:2;height:13.6em;font-size:clamp(10px,min(3.2vw,2.3vh),15px)}' +
     '.evbmb-podium{position:absolute;left:4%;right:4%;bottom:-.2em;z-index:0;height:2.8em;border-radius:50%;' +
       'background:radial-gradient(ellipse at 50% 30%,#fff4d6 0%,#ffd98a 34%,#ffae55 72%,#f28a36 100%);box-shadow:0 .22em 0 #de7426,0 .6em 1.2em rgba(130,36,0,.18)}' +
-    // Thanksgiving (TG, above).
-    '.is-tg .evbmb-stage{background:radial-gradient(120% 70% at 50% 92%,#f8d9ad 0%,rgba(248,217,173,0) 62%),linear-gradient(180deg,#fdf8f0 0%,#f8ecd9 58%,#f1dcbd 100%)}' +
-    '.is-tg .evbmb-burst{background:repeating-conic-gradient(from 0deg,rgba(217,119,6,.07) 0deg 8deg,rgba(217,119,6,0) 8deg 22.5deg)}' +
-    '.is-tg .evbmb-tag{color:#5b2a12;text-shadow:none}' +
-    '.is-tg .evbmb-tag img{box-shadow:0 0 0 2px #fff,0 1px 4px rgba(91,42,18,.25)}' +
-    '.evbmb-turkey{flex:none;width:30px;height:30px;margin:-6px 0 0 -4px;transform-origin:50% 90%;animation:evbmbStrut 3s ease-in-out infinite}' +
-    '@keyframes evbmbStrut{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}' +
-    '.is-tg .evbmb-podium{background:repeating-linear-gradient(90deg,rgba(80,36,8,0) 0 2.2em,rgba(80,36,8,.15) 2.2em 2.3em),radial-gradient(ellipse at 50% 30%,#dcaa7c 0%,#bd7d47 48%,#965a2c 100%);box-shadow:0 .24em 0 #6e3d1b,0 .6em 1.2em rgba(70,30,5,.2)}' +
-    '.is-tg .evbmb-shadow{background:rgba(70,30,5,.22)}' +
-    '.is-tg .evbmb-box:focus-visible{outline-color:#b45309}' +
-    '.evbmb-leaves{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}' +
-    '.evbmb-leaf{position:absolute;top:-28px;display:block;animation:evbmbFall linear infinite}' +
+    // Christmas (XM, above).
+    '.is-xm .evbmb-stage{background:radial-gradient(120% 90% at 50% 90%,#2f8a5c 0%,#14523a 48%,#0b2a1e 100%)}' +
+    '.is-xm .evbmb-card::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;z-index:9;pointer-events:none;background:repeating-linear-gradient(-45deg,#c62828 0 12px,#fff 12px 24px)}' +
+    '.is-xm .evbmb-burst{animation:evbmbTurn 40s linear infinite}' +
+    '@keyframes evbmbTurn{to{transform:rotate(360deg)}}' +
+    '.evbmb-tree{flex:none;width:34px;height:34px;margin:-8px 0 0 -4px;transform-origin:50% 90%;animation:evbmbStrut 3s ease-in-out infinite}' +
+    '@keyframes evbmbStrut{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}' +
+    '.is-xm .evbmb-podium{background:radial-gradient(ellipse at 50% 30%,#fff 0%,#eef6ff 55%,#c5dcf0 100%);box-shadow:0 .24em 0 #9dbfdc,0 .6em 1.2em rgba(0,20,10,.3)}' +
+    '.is-xm .evbmb-shadow{background:rgba(30,70,110,.22)}' +
+    '.evbmb-sky{position:absolute;left:10px;right:10px;top:54px;z-index:3;display:flex;justify-content:space-around;flex-wrap:wrap;gap:4px;pointer-events:none}' +
+    '.evbmb-float{padding:6px 9px;border-radius:9px;background:#fff;color:#c62828;font:800 11px/1 ' + HEAD + ';text-transform:uppercase;box-shadow:0 3px 8px rgba(0,25,15,.3);animation:evbmbFloat 3.2s ease-in-out infinite}' +
+    '.evbmb-float:nth-child(even){margin-top:14px;color:#1b6e3c}' +
+    '@keyframes evbmbFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}' +
+    '.is-xm .evbmb-stage{padding-top:96px;cursor:crosshair;touch-action:manipulation;user-select:none}' +
+    '.evbmb-ball{position:absolute;left:0;top:0;z-index:8;width:1.8em;height:1.8em;margin:-.9em 0 0 -.9em;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 30%,#fff 45%,#cfe3f5 100%);box-shadow:0 .1em .35em rgba(0,25,50,.35)}' +
+    '.is-xm .evbmb-row.is-pickable .evbmb-box{cursor:crosshair}' +
+    '.evbmb-snow{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}' +
+    '.evbmb-flake{position:absolute;top:-28px;display:block;animation:evbmbFall linear infinite}' +
     '@keyframes evbmbFall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,170px) rotate(190deg)}100%{transform:translate(-8px,340px) rotate(380deg)}}' +
     '.evbmb-box{position:absolute;left:50%;bottom:.7em;z-index:2;width:8em;height:9.5em;margin-left:-4em;padding:0;border:0;border-radius:14px;background:none;font:inherit;cursor:default;-webkit-tap-highlight-color:transparent}' +
     '.evbmb-row.is-pickable .evbmb-box{cursor:pointer}' +
@@ -332,8 +336,8 @@
       '.evbmb-stub b{font-size:23px}' +
     '}' +
     '@media (prefers-reduced-motion:reduce){.evbmb-card,.evbmb-scrim,.evbmb-inner,.evbmb-lid{transition:none}' +
-      '.evbmb-pane.is-in,.evbmb-bob,.evbmb-turkey{animation:none!important}' +
-      '.evbmb-leaf{animation:none!important;top:var(--rest)!important}}';
+      '.evbmb-pane.is-in,.evbmb-bob,.evbmb-tree,.evbmb-burst,.evbmb-float{animation:none!important}' +
+      '.evbmb-flake{animation:none!important;top:var(--rest)!important}}';
 
   var ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   var ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>';
@@ -371,7 +375,6 @@
       '<rect x="56" y="30" width="16" height="28" fill="url(#evbmbGold)"/>' +
       '<rect x="56" y="21" width="16" height="13" rx="5" fill="#ffd84d"/>' +
     '</svg>';
-  // White rays on the orange stage; amber ones on the Thanksgiving linen.
   var RAYS_SVG = (function (c) {
     var s = '<svg viewBox="-100 -100 200 200" aria-hidden="true" focusable="false"><circle r="40" fill="' + c + '" fill-opacity=".4"/>';
     for (var i = 0; i < 16; i += 2) {
@@ -380,53 +383,153 @@
         'L' + (100 * Math.sin(a1)).toFixed(1) + ' ' + (-100 * Math.cos(a1)).toFixed(1) + 'Z" fill="' + c + '" fill-opacity=".28"/>';
     }
     return s + '</svg>';
-  })(TG ? '#f59e0b' : '#fff');
+  })('#fff');
   var SPARK = 'M12 0L14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z';
-  var SPARK_COLORS = TG ? ['#f59e0b', '#ea580c', '#fcd34d'] : ['#ffffff', '#ffe08a', '#ffb347'];
-  // thanksgiving.js's turkey, a little smaller, strutting by the tag.
-  var TURKEY_SVG =
-    '<svg class="evbmb-turkey" viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
-      '<g transform="translate(32 34)">' +
-        '<ellipse rx="7" ry="20" fill="#7c2d12" transform="rotate(-60)"/>' +
-        '<ellipse rx="7" ry="20" fill="#c2410c" transform="rotate(-30)"/>' +
-        '<ellipse rx="7" ry="20" fill="#f59e0b" transform="rotate(0)"/>' +
-        '<ellipse rx="7" ry="20" fill="#c2410c" transform="rotate(30)"/>' +
-        '<ellipse rx="7" ry="20" fill="#7c2d12" transform="rotate(60)"/>' +
-        '<ellipse rx="6" ry="17" fill="#f97316" transform="rotate(-45)"/>' +
-        '<ellipse rx="6" ry="17" fill="#f97316" transform="rotate(45)"/>' +
-      '</g>' +
-      '<circle cx="32" cy="40" r="13" fill="#78350f"/>' +
-      '<circle cx="32" cy="27" r="7" fill="#92400e"/>' +
-      '<circle cx="29.5" cy="26" r="1.4" fill="#fff"/><circle cx="34.5" cy="26" r="1.4" fill="#fff"/>' +
-      '<circle cx="29.5" cy="26" r=".7" fill="#111"/><circle cx="34.5" cy="26" r=".7" fill="#111"/>' +
-      '<path d="M30 29h4l-2 3z" fill="#fbbf24"/>' +
-      '<path d="M33 30c2 1 2 4 0 5-1-1-1-3 0-5z" fill="#dc2626"/>' +
-      '<path d="M27 52v5M37 52v5" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>' +
+  var SPARK_COLORS = ['#ffffff', '#ffe08a', '#ffb347'];
+  // A little tree swaying by the tag.
+  var TREE_SVG =
+    '<svg class="evbmb-tree" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<rect x="20" y="37" width="8" height="9" fill="#a8703f"/>' +
+      '<path d="M24 7l12 15h-6l11 13H7l11-13h-6z" fill="#3fae6b"/>' +
+      '<path d="M24 1l2 4.5 5 .5-4 3 1.5 5-4.500-3-4.500 3 1.500-5-4-3 5-.5z" fill="#ffd34d"/>' +
+      '<circle cx="21" cy="21" r="2.500" fill="#ff5252"/><circle cx="29" cy="28" r="2.500" fill="#ffd34d"/><circle cx="17" cy="31" r="2.500" fill="#fff"/>' +
     '</svg>';
 
-  // Leaves drifting down behind the boxes, each in its own lane so they never
+  function flakeSvg(cls, color) {
+    var s = d.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24');
+    if (cls) s.setAttribute('class', cls);
+    s.innerHTML = '<path d="' + FLAKE + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+    return s;
+  }
+
+  // Snow falling behind the boxes, each flake in its own lane so they never
   // bunch up, and already mid-fall when the dialog opens.
-  function fallingLeaves() {
-    var layer = el('span', 'evbmb-leaves');
+  function fallingSnow() {
+    var layer = el('span', 'evbmb-snow');
     layer.setAttribute('aria-hidden', 'true');
-    var n = 9;
+    var n = 20;
     for (var i = 0; i < n; i++) {
-      var s = d.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      s.setAttribute('viewBox', '0 0 24 24');
-      s.setAttribute('class', 'evbmb-leaf');
-      var size = 13 + Math.random() * 9, dur = 9 + Math.random() * 6;
+      var s = flakeSvg('evbmb-flake', '#fff');
+      var size = 9 + Math.random() * 12, dur = 6 + Math.random() * 7;
       s.style.width = s.style.height = size.toFixed(0) + 'px';
       s.style.left = ((i + .15 + Math.random() * .6) / n * 100).toFixed(1) + '%';
-      s.style.opacity = (.7 + Math.random() * .3).toFixed(2);
+      s.style.opacity = (.55 + Math.random() * .45).toFixed(2);
       s.style.animationDuration = dur.toFixed(1) + 's';
       s.style.animationDelay = (-Math.random() * dur).toFixed(1) + 's';
       // Where it rests when motion is reduced.
       s.style.setProperty('--rest', (10 + Math.random() * 62).toFixed(0) + '%');
-      s.innerHTML = '<path d="' + LEAF + '" fill="' + LEAF_COLORS[i % LEAF_COLORS.length] + '"/>';
       layer.appendChild(s);
     }
     return layer;
   }
+  // At Christmas each "box" is a snowman: the torso stands in for the box, and
+  // the head and hat for the lid, so a hit knocks the head off over the prize.
+  var SNOW_BODY_SVG =
+    '<svg class="evbmb-body" viewBox="0 0 112 96" overflow="visible" aria-hidden="true" focusable="false">' +
+      '<path d="M22 32L2 14M10 21l-9 2M10 21l1-10M90 32l20-18M102 21l9 2M102 21l-1-10" stroke="#8a5a33" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+      '<circle cx="56" cy="62" r="34" fill="#fff" stroke="#c5dcf0" stroke-width="2"/>' +
+      '<circle cx="56" cy="22" r="24" fill="#fff" stroke="#c5dcf0" stroke-width="2"/>' +
+      '<rect x="31" y="4" width="50" height="11" rx="5.5" fill="#f25a0c"/><rect x="66" y="8" width="11" height="32" rx="4" fill="#e14f07"/>' +
+      '<circle cx="56" cy="62" r="15" fill="#c62828"/>' +
+      '<text x="56" y="69" text-anchor="middle" font-family="Montserrat,system-ui,sans-serif" font-weight="900" font-size="20" fill="#fff">?</text>' +
+    '</svg>';
+  var SNOW_HEAD_SVG =
+    '<svg class="evbmb-lid" viewBox="0 0 128 60" overflow="visible" aria-hidden="true" focusable="false">' +
+      '<circle cx="64" cy="40" r="22" fill="#fff" stroke="#c5dcf0" stroke-width="2"/>' +
+      '<rect x="40" y="17" width="48" height="7" rx="3" fill="#222"/><rect x="49" y="-8" width="30" height="27" rx="3" fill="#222"/><rect x="49" y="9" width="30" height="7" fill="#c62828"/>' +
+      '<circle cx="56" cy="34" r="3" fill="#222"/><circle cx="73" cy="34" r="3" fill="#222"/>' +
+      '<path d="M64 40l23 5-23 4z" fill="#ef6c00"/>' +
+      '<path d="M52 49q11 9 23 1" stroke="#222" stroke-width="2.500" stroke-linecap="round" stroke-dasharray="1 5" fill="none"/>' +
+    '</svg>';
+
+  // A snowball thrown from the bottom of the stage, bursting where it lands.
+  function throwBall(x, y, landed) {
+    if (!motion) { landed(); return Promise.resolve(); }
+    var rowBox = row.getBoundingClientRect();
+    var em = parseFloat(getComputedStyle(row).fontSize) || 16;
+    var from = rowBox.width / 2, low = rowBox.height + em;
+    var ball = el('span', 'evbmb-ball');
+    row.appendChild(ball);
+    return play(ball, [
+      { transform: 'translate(' + from + 'px,' + low + 'px) scale(2.2) rotate(0deg)' },
+      { transform: 'translate(' + ((from + x) / 2) + 'px,' + (y - 3 * em) + 'px) scale(1.4) rotate(220deg)', offset: .6 },
+      { transform: 'translate(' + x + 'px,' + y + 'px) scale(.9) rotate(400deg)' }
+    ], { duration: 340, easing: 'cubic-bezier(.3,.5,.6,1)', fill: 'forwards' }).then(function () {
+      ball.remove();
+      landed();
+      for (var i = 0; i < 16; i++) {
+        var bit = el('span', 'evbmb-ball');
+        row.appendChild(bit);
+        var a = Math.PI * 2 * i / 16, far = (1.8 + Math.random() * 2.8) * em, size = (.2 + Math.random() * .45).toFixed(2);
+        (function (node) {
+          play(node, [
+            { transform: 'translate(' + x + 'px,' + y + 'px) scale(' + size + ')', opacity: 1 },
+            { transform: 'translate(' + (x + Math.cos(a) * far) + 'px,' + (y + Math.sin(a) * far + em) + 'px) scale(.1)', opacity: 0 }
+          ], { duration: 550 + Math.random() * 250, easing: 'cubic-bezier(.15,.7,.4,1)', fill: 'forwards' })
+            .then(function () { node.remove(); });
+        })(bit);
+      }
+    });
+  }
+  // Christmas play: the snowmen slide about and the visitor throws at them until
+  // one is hit. Which prize comes out is still the Worker's draw.
+  var throwing = false, misses = 0, roam = 0;
+  function startRoaming() {
+    var last = 0, t = 0;
+    (function step(now) {
+      if (state !== 'pick' || !root.isConnected) return;
+      // Each miss slows them a little, so everyone gets there.
+      if (last && now) t += Math.min(now - last, 60) / 1000 * Math.max(.35, 1 - misses * .12);
+      last = now || 0;
+      var far = Math.max(0, (row.clientWidth - boxes[0].el.offsetWidth) / 2 - 4);
+      boxes.forEach(function (b, i) {
+        b.el.style.transform = at(motion ? far * Math.sin(t * (.9 + i * .28) + i * 2.1) : (i - 1) * gap());
+      });
+      if (motion) roam = w.requestAnimationFrame(step);
+    })(0);
+  }
+  function aim(e) {
+    if (!XM || state !== 'pick' || throwing) return;
+    var target = e.target.closest('.evbmb-box');
+    // From the keyboard (no pointer) the chosen snowman is a sure hit.
+    var keys = e.detail === 0;
+    if (keys && !target) return;
+    var rowBox = row.getBoundingClientRect();
+    var tr = keys && target.getBoundingClientRect();
+    var x = (keys ? tr.left + tr.width / 2 : e.clientX) - rowBox.left;
+    var y = (keys ? tr.top + tr.height / 2 : e.clientY) - rowBox.top;
+    throwing = true;
+    throwBall(x, y, function () {
+      throwing = false;
+      if (state !== 'pick') return;
+      var now = row.getBoundingClientRect();
+      var px = now.left + x, py = now.top + y;
+      var hit = boxes.filter(function (b) {
+        if (keys) return b.el === target;
+        var r = b.el.getBoundingClientRect();
+        return px > r.left + r.width * .08 && px < r.right - r.width * .08 && py > r.top - 6 && py < r.bottom + 6;
+      }).pop();
+      if (hit) return pick(hit);
+      misses++;
+      pickText.textContent = 'Missed! Throw another one.';
+      live.textContent = 'Missed. Throw again.';
+    });
+  }
+  // The three line back up before the prizes show.
+  function lineUp() {
+    w.cancelAnimationFrame(roam);
+    boxes.slice().sort(function (a, b) {
+      return a.el.getBoundingClientRect().left - b.el.getBoundingClientRect().left;
+    }).forEach(function (b, i) { b.slot = i; });
+    var g = gap();
+    return Promise.all(boxes.map(function (b) {
+      var from = b.el.style.transform, to = at((b.slot - 1) * g);
+      b.el.style.transform = to;
+      return play(b.el, [{ transform: from }, { transform: to }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }));
+  }
+
   var CONFETTI_COLORS = ['#ff5a3d', '#ffb21a', '#ffd76a', '#ffffff', '#ff8a2a'];
 
   function el(tag, cls, text) {
@@ -471,7 +574,7 @@
   }
 
   var root, card, row, xBtn, live, lastFocus;
-  var paneIntro, panePick, paneWon, shuffleBtn, pickTitle, wonTitle, wonText;
+  var paneIntro, panePick, paneWon, shuffleBtn, pickText, pickTitle, wonTitle, wonText;
   var codeBox, stubBig, stubSmall, codeLbl, codeVal, codeSub, copyBtn, lockChip, okChip, wonNote;
   var shopBtn, joinBtn, haveBtn, doneBtn;
   var boxes = [];
@@ -488,12 +591,12 @@
     var slot = el('span', 'evbmb-prize');
     slot.setAttribute('aria-hidden', 'true');
     inner.appendChild(slot);
-    inner.insertAdjacentHTML('beforeend', BODY_SVG);
-    inner.insertAdjacentHTML('beforeend', LID_SVG);
+    inner.insertAdjacentHTML('beforeend', XM ? SNOW_BODY_SVG : BODY_SVG);
+    inner.insertAdjacentHTML('beforeend', XM ? SNOW_HEAD_SVG : LID_SVG);
     bob.appendChild(inner);
     btn.appendChild(bob);
     var box = { el: btn, inner: inner, prize: slot, lid: inner.querySelector('.evbmb-lid'), slot: i };
-    btn.addEventListener('click', function () { pick(box); });
+    btn.addEventListener('click', function () { if (!XM) pick(box); });
     return box;
   }
 
@@ -520,7 +623,7 @@
     style.textContent = CSS;
     d.head.appendChild(style);
 
-    root = el('div', 'evbmb' + (TG ? ' is-tg' : ''));
+    root = el('div', 'evbmb' + (XM ? ' is-xm' : ''));
     root.id = 'evbSpin';
     root.insertAdjacentHTML('afterbegin', DEFS_SVG);
     var scrim = el('div', 'evbmb-scrim');
@@ -542,15 +645,15 @@
 
     var stage = el('div', 'evbmb-stage');
     stage.appendChild(el('span', 'evbmb-burst'));
-    if (TG) stage.appendChild(fallingLeaves());
+    if (XM) stage.appendChild(fallingSnow());
     var tag = el('p', 'evbmb-tag');
     var mark = el('img');
     mark.src = '/evblogo.webp';
     mark.alt = '';
     tag.appendChild(mark);
-    // Just the logo (and the turkey at Thanksgiving): the owner took the
-    // "Thanksgiving gift · 1 free pick" words off, 2026-11-23.
-    if (TG) tag.insertAdjacentHTML('beforeend', TURKEY_SVG);
+    // Just the logo (and the tree at Christmas): the owner took the holiday
+    // gift words off, 2026-11-23.
+    if (XM) tag.insertAdjacentHTML('beforeend', TREE_SVG);
     stage.appendChild(tag);
     row = el('div', 'evbmb-row' + (mode === 'game' ? ' is-idle' : ''));
     row.appendChild(el('span', 'evbmb-podium'));
@@ -561,6 +664,20 @@
       row.appendChild(b.el);
     }
     stage.appendChild(row);
+    if (XM) {
+      // The prizes up for grabs, floating over the snowmen.
+      if (mode === 'game') {
+        var sky = el('span', 'evbmb-sky');
+        sky.setAttribute('aria-hidden', 'true');
+        WINNABLE.forEach(function (p, i) {
+          var float = el('span', 'evbmb-float', p.card.big + ' ' + p.card.small);
+          float.style.animationDelay = (-i * .8) + 's';
+          sky.appendChild(float);
+        });
+        stage.appendChild(sky);
+      }
+      stage.addEventListener('click', aim);
+    }
     card.appendChild(stage);
 
     var main = el('div', 'evbmb-main');
@@ -568,12 +685,12 @@
     // 1. Before the shuffle: what's in the boxes.
     paneIntro = el('div', 'evbmb-pane');
     var title = el('h2', 'evbmb-title');
-    setTitle(title, 'Pick a ', 'mystery box');
+    setTitle(title, XM ? 'Hit a ' : 'Pick a ', XM ? 'snowman' : 'mystery box');
     title.id = 'evbmbTitle';
     paneIntro.appendChild(title);
-    paneIntro.appendChild(el('p', 'evbmb-text', 'Shuffle the boxes, then pick one. Whichever you choose, you win.'));
+    paneIntro.appendChild(el('p', 'evbmb-text', XM ? 'Throw snowballs at the moving snowmen. Hit one to win the prize it is hiding.' : 'Shuffle the boxes, then pick one. Whichever you choose, you win.'));
     var odds = el('div', 'evbmb-odds');
-    odds.appendChild(el('p', 'evbmb-odds-lbl', 'Your box holds one of these'));
+    odds.appendChild(el('p', 'evbmb-odds-lbl', XM ? 'Your snowman is hiding one of these' : 'Your box holds one of these'));
     var list = el('div', 'evbmb-coupons');
     WINNABLE.forEach(function (p) {
       var c = el('div', 'evbmb-coupon');
@@ -585,7 +702,7 @@
     odds.appendChild(el('p', 'evbmb-fine', 'Points go on your rewards balance. Free shipping is for a first order over $120. $5 off is good for 30 days.'));
     paneIntro.appendChild(odds);
     var btns = el('div', 'evbmb-btns');
-    shuffleBtn = el('button', 'evbmb-btn', 'Shuffle the boxes');
+    shuffleBtn = el('button', 'evbmb-btn', XM ? 'Start throwing' : 'Shuffle the boxes');
     shuffleBtn.type = 'button';
     shuffleBtn.addEventListener('click', shuffle);
     btns.appendChild(shuffleBtn);
@@ -600,11 +717,12 @@
     panePick = el('div', 'evbmb-pane is-pick');
     panePick.hidden = true;
     pickTitle = el('h2', 'evbmb-title');
-    setTitle(pickTitle, 'Now ', 'pick a box');
+    setTitle(pickTitle, 'Now ', XM ? 'throw a snowball' : 'pick a box');
     pickTitle.id = 'evbmbPickTitle';
     pickTitle.tabIndex = -1;
     panePick.appendChild(pickTitle);
-    panePick.appendChild(el('p', 'evbmb-text', 'Tap the one you want to open.'));
+    pickText = el('p', 'evbmb-text', XM ? 'Tap where you want to throw. Keep going until you hit one.' : 'Tap the one you want to open.');
+    panePick.appendChild(pickText);
     main.appendChild(panePick);
 
     // 3. The prize (its words are filled in when it is won).
@@ -695,7 +813,7 @@
   }
 
   function onResize() {
-    if (root && state !== 'shuffling') place();
+    if (root && state !== 'shuffling' && !(XM && state === 'pick')) place();
   }
 
   function showPane(pane, labelId) {
@@ -739,9 +857,23 @@
     remember('played');
     drawing = draw();
     push('game_start');
+    if (XM) {
+      state = 'pick';
+      row.classList.remove('is-idle');
+      row.classList.add('is-pickable');
+      boxes.forEach(function (b, n) {
+        b.el.setAttribute('aria-label', 'Throw at snowman ' + (n + 1));
+        b.el.removeAttribute('aria-disabled');
+      });
+      showPane(panePick, 'evbmbPickTitle');
+      live.textContent = 'The snowmen are moving. Tap to throw, or choose a snowman and press Enter.';
+      boxes[0].el.focus({ preventScroll: true });
+      startRoaming();
+      return;
+    }
     card.focus({ preventScroll: true });
     shuffleBtn.disabled = true;
-    shuffleBtn.textContent = 'Shuffling…';
+    shuffleBtn.textContent = XM ? 'Mixing…' : 'Shuffling…';
     xBtn.disabled = true;
     row.classList.remove('is-idle');
 
@@ -762,7 +894,7 @@
       [0, 1, 2].forEach(function (s, n) {
         var b = inSlot(s);
         b.el.style.zIndex = '';
-        b.el.setAttribute('aria-label', 'Box ' + (n + 1));
+        b.el.setAttribute('aria-label', (XM ? 'Snowman ' : 'Box ') + (n + 1));
         b.el.removeAttribute('aria-disabled');
         row.appendChild(b.el);
       });
@@ -770,7 +902,7 @@
       row.classList.add('is-pickable');
       xBtn.disabled = false;
       showPane(panePick, 'evbmbPickTitle');
-      live.textContent = 'The boxes are shuffled. Pick one of the three boxes.';
+      live.textContent = XM ? 'The snowmen are mixed up. Pick one of the three to hit.' : 'The boxes are shuffled. Pick one of the three boxes.';
       inSlot(0).el.focus({ preventScroll: true });
     });
   }
@@ -800,7 +932,7 @@
     return Promise.all([lid, rise]);
   }
 
-  // Confetti over the whole card (leaves at Thanksgiving).
+  // Confetti over the whole card (with snowflakes at Christmas).
   function confetti() {
     if (!motion) return;
     var layer = el('div', 'evbmb-confetti');
@@ -810,10 +942,8 @@
     var longest = 0;
     for (var i = 0; i < 22; i++) {
       var p;
-      if (TG) {
-        p = d.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        p.setAttribute('viewBox', '0 0 24 24');
-        p.innerHTML = '<path d="' + LEAF + '" fill="' + LEAF_COLORS[i % LEAF_COLORS.length] + '"/>';
+      if (XM && i % 2) {
+        p = flakeSvg('', i % 4 === 1 ? '#5b9bd5' : '#c62828');
         p.style.width = p.style.height = (12 + Math.random() * 9).toFixed(1) + 'px';
       } else {
         p = el('i');
@@ -889,10 +1019,10 @@
     var others = boxes.filter(function (b) { return b !== box; });
     box.el.style.zIndex = 4;
 
-    var shake = play(box.inner, [
+    var shake = (XM ? lineUp() : Promise.resolve()).then(function () { return play(box.inner, [
       { transform: 'rotate(0)' }, { transform: 'rotate(-4deg)' }, { transform: 'rotate(4deg)' },
       { transform: 'rotate(-2.5deg)' }, { transform: 'rotate(1.5deg)' }, { transform: 'rotate(0)' }
-    ], { duration: 560, easing: 'ease-in-out' });
+    ], { duration: 560, easing: 'ease-in-out' }); });
     // The Worker's draw, asked for when the shuffle began.
     var drawn = Promise.race([drawing || Promise.resolve(null), wait(6000).then(function () { return null; })]);
 
