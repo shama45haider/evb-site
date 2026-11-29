@@ -468,7 +468,12 @@ footer.evb-footer{background:#fdf3f2 !important;border-top:6px solid ${GREEN}}
     return layer;
   }
 
+  // The account and buying pages stay plain below the header. Their sign-up and
+  // payment steps open after the page loads, and a section given its own snow
+  // layer would trap them underneath the sections that follow it.
+  var PLAIN = /^\/(account|store\/(cart|checkout|order))(\/|$)/.test(location.pathname);
   function startSnow() {
+    if (PLAIN) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var small = window.innerWidth < 640;
     var layers = [];
@@ -495,9 +500,9 @@ footer.evb-footer{background:#fdf3f2 !important;border-top:6px solid ${GREEN}}
   if (document.readyState === 'complete') setTimeout(startSnow, 0);
   else window.addEventListener('load', function () { setTimeout(startSnow, 0); });
 
-  // The bag, checkout and order pages stay clear for buying: no holiday card,
-  // and no floating "Merry Christmas" chat button over the totals.
-  if (/^\/store\/(cart|checkout|order)(\/|$)/.test(location.pathname)) {
+  // Those pages also get no holiday card, and no floating "Merry Christmas"
+  // chat button over their steps and totals.
+  if (PLAIN) {
     style.textContent += '.evb-asst-root{display:none !important}';
     return;
   }
