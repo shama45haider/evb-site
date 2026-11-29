@@ -35,7 +35,7 @@ window.EVB_STORE_CONFIG = {
     phone: '917-608-8939',
     phoneHref: 'tel:9176088939',
     email: 'help@eastvillagebuyers.com',
-    hours: 'Sun 12:30–6 PM · Mon–Thu 12:30–6:30 PM · Fri 12:30–4 PM · Sat Closed'
+    hours: 'Sun 12:30–6 PM · Mon–Thu 12:30–6:30 PM · Fri 11 AM–3 PM · Sat Closed'
   },
 
   // Short version of /return-policy/, shown at checkout and on the receipt.
