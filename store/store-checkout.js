@@ -577,7 +577,7 @@
         if (gen !== state.square.gen) return null;
         return payments.card({
           style: {
-            input: { fontSize: '15px', fontFamily: 'helvetica neue, sans-serif', color: '#1c1917' },
+            input: { fontSize: '16px', fontFamily: 'helvetica neue, sans-serif', color: '#1c1917' },
             '.input-container': { borderColor: '#e7e1d8', borderRadius: '10px' },
             '.input-container.is-focus': { borderColor: '#f97316' },
             '.input-container.is-error': { borderColor: '#b91c1c' },

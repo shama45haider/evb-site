@@ -115,7 +115,41 @@
 .xm-logo .xm-logo-hat{position:absolute;left:-17px;top:-15px;width:36px;height:29px;pointer-events:none;transform:rotate(-18deg);transform-origin:50% 90%;animation:xm-tip 3.2s ease-in-out infinite}
 .xm-logo .xm-logo-gift{position:absolute;right:-46px;top:50%;margin-top:-23px;width:40px;height:40px;pointer-events:none;animation:xm-jump 2.4s ease-in-out infinite;transform-origin:50% 100%;overflow:visible}
 .xm-lid{animation:xm-lid 2.4s ease-in-out infinite}
-.xm-garland{position:relative;height:38px;background:#f8f5f0;pointer-events:none;overflow:hidden;display:flex;justify-content:space-around}
+.site-nav-logo.xm-logo{margin-right:48px}
+.site-topbar{background:repeating-linear-gradient(-45deg,#fff 0 10px,#c62828 10px 20px) bottom/100% 6px no-repeat,#b71c1c !important;padding-bottom:6px}
+.site-topbar-pill,.site-topbar a.site-topbar-item:not(.site-topbar-item--hours){color:#b71c1c}
+.site-nav-link--store,.hero-btn-text,.evb-mobile-cta a:first-child{background:linear-gradient(135deg,#e53935,#a91b1b) !important;border-color:#a91b1b !important}
+.hero-btn-call{border:2px solid ${GREEN} !important}
+.hero-section h1{color:${GREEN}}
+.hero-section h1+ul li::marker,.hero-body li::marker{color:${RED}}
+.hero-body li::before{background:${RED} !important}
+.hero-section p.uppercase,.whats-new-title{color:${RED} !important}
+.hero-card{border:2px solid ${GREEN} !important}
+.hero-card:nth-child(even){border-color:${RED} !important}
+.evb-ticker{background:#14523a !important;border-top:3px solid ${RED} !important;border-bottom:3px solid ${RED} !important}
+.evb-ticker::before{background:linear-gradient(to right,#14523a 15%,transparent) !important}
+.evb-ticker::after{background:linear-gradient(to left,#14523a 15%,transparent) !important}
+.evb-ticker .evb-t-label{color:#ffd54f}
+.evb-ticker .evb-t-cat{color:#fff}
+.evb-ticker .evb-t-sep{color:#ff8a80}
+.evb-cc-btn{background:linear-gradient(135deg,#e53935,#a91b1b) !important}
+.evb-cc:nth-child(even) .evb-cc-btn{background:linear-gradient(135deg,#23864a,#14523a) !important}
+.evb-cc-divider{background:${GREEN} !important}
+.evb-cc:nth-child(even) .evb-cc-divider{background:${RED} !important}
+h2 span[style*="#f97316"]{color:${RED} !important}
+.site-btn-call,.site-mob-btn-call{background:linear-gradient(135deg,#23864a,#14523a) !important;border-color:#14523a !important}
+.nk-btn-primary,.evb-mobile-cta-btn--primary,.xm-card .xm-btn.primary{background:linear-gradient(135deg,#e53935,#a91b1b) !important;border-color:#a91b1b !important}
+.evb-faq-sidebar-cta{background:linear-gradient(135deg,#23864a,#14523a) !important;border-color:#14523a !important}
+.wn-slide:nth-child(even) .nk-btn-primary{background:linear-gradient(135deg,#23864a,#14523a) !important;border-color:#14523a !important}
+.evb-faq-navbtn--active{background:linear-gradient(135deg,#e53935,#a91b1b) !important;border-color:#a91b1b !important}
+.evb-carousel-arrow,.carousel-btn{border-color:${GREEN} !important;color:${GREEN} !important}
+.evbp-card .evbp-btn:not(.evbp-btn2){background:linear-gradient(135deg,#e53935,#a91b1b) !important;border-color:#a91b1b !important}
+#evbSpin .evbmb-btn:not([disabled]){background:linear-gradient(135deg,#e53935,#a91b1b) !important;border-color:#a91b1b !important}
+.evb-faq-section{background:#eef6f0 !important}
+.gts{border-top:3px solid ${GREEN};border-bottom:3px solid ${RED}}
+footer.evb-footer{background:#fdf3f2 !important;border-top:6px solid ${GREEN}}
+.evb-footer .footer-heading,.evb-footer-heading,.evb-footer-contact-label{color:${RED} !important}
+.xm-garland{position:relative;height:38px;background:#e9f3ec;pointer-events:none;overflow:hidden;display:flex;justify-content:space-around}
 .xm-garland svg{width:18px;height:38px;flex:none;transform-origin:50% 0;animation:xm-swing 2.6s ease-in-out infinite}
 .xm-surface{isolation:isolate}
 .xm-surface-pos{position:relative}
@@ -182,7 +216,9 @@
 @keyframes xm-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
 @keyframes xm-letter{0%,40%,100%{transform:translateY(0);color:#111}10%{transform:translateY(-7px);color:${RED}}20%{transform:translateY(0);color:${GREEN}}}
 @media (max-width:760px){.xm-card{flex-direction:column;text-align:center;padding:20px 18px}.xm-art{flex:none;width:100%}.xm-card h2{font-size:26px}.xm-card .xm-btns{justify-content:center}}
-@media (max-width:640px){.xm-logo .xm-logo-gift{width:30px;height:30px;right:-34px;margin-top:-16px}.xm-logo .xm-logo-hat{width:28px;height:23px;left:-6px;top:-11px}.xm-garland{height:30px}.xm-garland svg{width:13px;height:30px}}
+@media (min-width:641px) and (max-width:1060px){.site-nav-logo.xm-logo{margin-right:0}.xm-logo .xm-logo-gift{display:none}}
+@media (max-width:640px){.site-nav-logo.xm-logo{margin-right:36px}.xm-logo .xm-logo-gift{width:30px;height:30px;right:-34px;margin-top:-16px}.xm-logo .xm-logo-hat{width:28px;height:23px;left:-6px;top:-11px}.xm-garland{height:30px}.xm-garland svg{width:13px;height:30px}}
+@media (max-width:359px){.site-nav-logo.xm-logo{margin-right:0}.xm-logo .xm-logo-gift{display:none}}
 @media (prefers-reduced-motion:reduce){.xm-flakes,.xm-sleigh,.evbp-snow{display:none}.xm-section *,.xm-knack,.xm-knack *,.xm-garland svg,.xm-logo svg,.xm-logo svg *,.evbp-card::before,.evbp-hat,.evbp-hat *,.evb-asst-root [class*="xm-"],.evb-asst-root [class*="xm-"] *{animation:none !important}}
 `;
   var style = document.createElement('style');
@@ -380,36 +416,13 @@
     if (edge < sr.width) free.push([edge, sr.width]);
     return free.filter(function (f) { return f[1] - f[0] >= 14; });
   }
-  function placeFlake(flake, lanes) {
-    var size = parseFloat(flake.getAttribute('data-size'));
-    var span = size * 1.45;
-    var fits = lanes.filter(function (l) { return l[1] - l[0] >= span; });
-    if (!fits.length) {
-      flake.style.width = flake.style.height = '10px';
-      span = 14.5;
-      fits = lanes;
-    } else {
-      flake.style.width = flake.style.height = size + 'px';
-    }
-    var total = fits.reduce(function (t, l) { return t + (l[1] - l[0] - span); }, 0);
-    var pick = Math.random() * total;
-    for (var i = 0; i < fits.length; i++) {
-      var room = fits[i][1] - fits[i][0] - span;
-      if (pick <= room || i === fits.length - 1) {
-        var w = parseFloat(flake.style.width);
-        flake.style.left = (fits[i][0] + Math.min(pick, room) + (span - w) / 2).toFixed(1) + 'px';
-        return;
-      }
-      pick -= room;
-    }
-  }
   function makeFlake(i, small) {
     var flake = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     flake.setAttribute('viewBox', '0 0 24 24');
     flake.setAttribute('class', 'xm-flake');
-    flake.setAttribute('data-speed', (35 + Math.random() * 40).toFixed(1));
-    flake.setAttribute('data-size', ((small ? 10 : 11) + Math.random() * (small ? 7 : 13)).toFixed(1));
-    flake.style.opacity = (0.6 + Math.random() * 0.4).toFixed(2);
+    flake.setAttribute('data-speed', (22 + Math.random() * 24).toFixed(1));
+    flake.setAttribute('data-size', ((small ? 6 : 7) + Math.random() * (small ? 5 : 7)).toFixed(1));
+    flake.style.opacity = (0.35 + Math.random() * 0.3).toFixed(2);
     flake.innerHTML = '<path d="' + flakePath + '" fill="none" stroke="' + colors[i % colors.length] + '" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>';
     return flake;
   }
@@ -425,14 +438,18 @@
     layer.setAttribute('data-w', w);
     layer.style.setProperty('--xm-fall', fall + 'px');
     var lanes = freeLanes(surface, small);
-    var room = lanes.reduce(function (t, l) { return t + (l[1] - l[0]); }, 0);
-    var want = room ? Math.max(1, Math.min(small ? 18 : 36, Math.round(h / (small ? 100 : 65) * Math.min(1, Math.max(0.25, room / 300))))) : 0;
+    // Snow covers the whole background, behind the content; only the
+    // decorations below keep to the empty lanes.
+    var want = Math.max(4, Math.min(small ? 22 : 60, Math.round(h * w / (small ? 20000 : 26000))));
     decorate(surface, lanes, h, small);
     layer.style.display = want ? '' : 'none';
     while (layer.children.length < want) layer.appendChild(makeFlake(layer.children.length, small));
     while (layer.children.length > want) layer.removeChild(layer.lastChild);
     Array.prototype.forEach.call(layer.children, function (flake) {
-      placeFlake(flake, lanes);
+      // Spread evenly across the width, with a little scatter.
+      var i = Array.prototype.indexOf.call(layer.children, flake);
+      flake.style.width = flake.style.height = flake.getAttribute('data-size') + 'px';
+      flake.style.left = (((i * 0.618034) % 1) * (w - 24)).toFixed(1) + 'px';
       var duration = fall / parseFloat(flake.getAttribute('data-speed'));
       flake.style.animationDuration = duration.toFixed(1) + 's';
       if (!flake.style.animationDelay) flake.style.animationDelay = (-Math.random() * duration).toFixed(1) + 's';

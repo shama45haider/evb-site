@@ -1347,3 +1347,20 @@ html:not(.evb-rewards-open) .evb-rewards-nudge { display: none !important; }
 .evb-hold-note svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; color: var(--evb-orange); }
 .evb-receipt-hero.is-held .evb-receipt-check { background: var(--evb-orange-soft); color: var(--evb-orange); }
 .evb-receipt-hero.is-cancelled .evb-receipt-check { background: #fde8e8; color: #b42318; }
+
+/* Buying on a phone. */
+@media (max-width: 768px) {
+  /* Under 16px, iPhones zoom the page in when a field is tapped. */
+  .evb-store input.evb-input, .evb-store .evb-textarea, .evb-store .evb-select,
+  .evb-store .evb-search input, .evb-store .evb-floor .evb-search input, .evb-store .evb-promo input { font-size: 16px; }
+  /* Nothing floats over the buttons. */
+  body.evb-store-page .evb-asst-root { display: none !important; }
+  body.evb-store-page:not(:has(.evb-floor)) .evb-mobile-cta { display: none !important; }
+  body.evb-store-page.evb-has-mobile-cta:not(:has(.evb-floor)) { padding-bottom: 0 !important; }
+  .evb-toast { top: calc(12px + env(safe-area-inset-top, 0px)); bottom: auto; }
+  .evb-gallery-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .evb-thumb { width: 100%; height: auto; aspect-ratio: 1; }
+}
+@media (max-width: 359px) {
+  .evb-securebar { font-size: 0; }
+}
