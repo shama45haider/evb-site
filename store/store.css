@@ -333,6 +333,9 @@ body.evb-store-page {
 /* The header's "Visit the shop" button jumps to #visit; it lands below the
    sticky bars too instead of tucking its heading under them. */
 #visit { scroll-margin-top: calc(var(--evb-navh, 0px) + var(--evb-storebar-h, 0px)); }
+#visit .evb-section-head { justify-content: center; text-align: center; }
+#visit .evb-sub { margin-left: auto; margin-right: auto; }
+#visit .evb-section-head p:last-child { justify-content: center; }
 .evb-floor .evb-search input, .evb-floor .evb-select, .evb-floor .evb-filters-toggle,
 .evb-floor .evb-filters-clear, .evb-floor .evb-activepill, .evb-floor .evb-btn { font-family: inherit; }
 
