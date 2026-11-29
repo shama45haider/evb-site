@@ -495,6 +495,13 @@ footer.evb-footer{background:#fdf3f2 !important;border-top:6px solid ${GREEN}}
   if (document.readyState === 'complete') setTimeout(startSnow, 0);
   else window.addEventListener('load', function () { setTimeout(startSnow, 0); });
 
+  // The bag, checkout and order pages stay clear for buying: no holiday card,
+  // and no floating "Merry Christmas" chat button over the totals.
+  if (/^\/store\/(cart|checkout|order)(\/|$)/.test(location.pathname)) {
+    style.textContent += '.evb-asst-root{display:none !important}';
+    return;
+  }
+
   var section = document.createElement('section');
   section.className = 'xm-section';
   var n = 0;
