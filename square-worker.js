@@ -319,6 +319,27 @@ function itemChecks(item) {
   return { id: parts.indexOf('id') !== -1, card: parts.indexOf('card') !== -1 };
 }
 
+// Surprise Sale, set per listing in the panel (migration 0104): the item's
+// hidden `sale` attribute, "<start, ISO>|<percent>". From that time on the
+// percent comes off, here and at checkout, until the item sells.
+function saleAttributeKey(values) {
+  return Object.keys(values).find(k => {
+    const v = values[k] || {};
+    return v.name === 'sale' || k === 'evb_sale' || k.endsWith(':evb_sale');
+  });
+}
+
+// The percent off right now, or 0.
+function surprisePct(item, now) {
+  const values = (item && item.custom_attribute_values) || {};
+  const key = saleAttributeKey(values);
+  const parts = String((key && values[key].string_value) || '').split('|');
+  const starts = Date.parse(parts[0]);
+  const pct = Number(parts[1]);
+  if (!(starts <= (now || Date.now())) || !Number.isInteger(pct) || pct < 1 || pct > 50) return 0;
+  return pct;
+}
+
 // The photos the website uploads: '<member id>/<random>.jpg' in the private
 // order-checks bucket (0102's own check on online_orders).
 const RE_ORDER_PHOTO = /^[0-9a-f-]{36}\/[A-Za-z0-9_-]{8,64}\.(jpg|jpeg|png|webp)$/;
@@ -663,8 +684,18 @@ async function handleCatalog(env, origin) {
   });
 
   const week = dealWeek();
-  const deals = await pickDeals(env, week, items).catch(() => ({}));
-  items.forEach(o => { if (deals[o.id]) o.evb_deal = { pct: deals[o.id], ends: week.ends }; });
+  // An item on its Surprise Sale takes that instead, and doesn't use up one
+  // of the week's picks.
+  const deals = await pickDeals(env, week, items.filter(o => !surprisePct(o))).catch(() => ({}));
+  items.forEach(o => {
+    const pct = surprisePct(o) || deals[o.id];
+    if (pct) o.evb_deal = { pct, ends: week.ends };
+    // A sale that hasn't started stays a surprise: its date and percent
+    // don't go out with the catalog.
+    const values = o.custom_attribute_values || {};
+    const key = saleAttributeKey(values);
+    if (key) delete values[key];
+  });
 
   return json({ objects }, 200, origin, {
     'Cache-Control': 'public, max-age=60'
@@ -747,11 +778,13 @@ async function buildSquareOrder(env, payload, auth) {
       quantity: String(qty)
     };
 
-    // This week's deal comes off the line, before any promo code or prize.
-    const pct = parent && deals[parent.id];
+    // A Surprise Sale or this week's deal comes off the line, before any
+    // promo code or prize.
+    const surprise = surprisePct(parent);
+    const pct = surprise || (parent && deals[parent.id]);
     const off = pct ? (unit - dealPrice(unit, pct)) * qty : 0;
     if (off > 0) {
-      discounts.push({ uid: 'deal-' + i, name: 'This week’s deal (' + pct + '% off)', amount_money: money(off), scope: 'LINE_ITEM' });
+      discounts.push({ uid: 'deal-' + i, name: (surprise ? 'Surprise Sale (' : 'This week’s deal (') + pct + '% off)', amount_money: money(off), scope: 'LINE_ITEM' });
       li.applied_discounts = [{ discount_uid: 'deal-' + i }];
     }
 
