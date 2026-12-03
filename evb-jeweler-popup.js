@@ -3,6 +3,7 @@
  * jewelry pages (the sell pages, the calculators, the guides and the blog
  * posts about them). It opens 2 seconds after the page loads, with a photo of
  * a jeweler inspecting a stone and two ways to reach the shop: call or text.
+ * On the home page it opens after 12 seconds instead, worded for jewelry.
  *
  * Three versions, each visitor gets one and keeps it (localStorage):
  *   a - "Get your gold evaluated by a jeweler": Call / Text us
@@ -42,7 +43,9 @@
   if (/^\/store\/(checkout|order)\b/.test(PATH)) return;
   if (d.querySelector('.p404-ad')) return;
 
-  var OPEN_AFTER_MS = 2000;
+  // The home page gets a longer first look at the shop before it opens.
+  var HOME = PATH === '/' || PATH === '/index.html';
+  var OPEN_AFTER_MS = HOME ? 12000 : 2000;
   var CLOSED_FOR_MS = 24 * 60 * 60 * 1000;
   var ACTED_FOR_MS = 7 * 24 * 60 * 60 * 1000;
   var IMAGE_WAIT_MS = 4000;
@@ -99,6 +102,7 @@
   // is about several (or jewelry in general). Read from the address, the title
   // and the first heading, not the body text.
   function topic() {
+    if (HOME) return 'jewelry';
     var h1 = d.querySelector('h1');
     var hay = (PATH + ' ' + d.title + ' ' + (h1 ? h1.textContent : '')).toLowerCase().replace(/[-_/]+/g, ' ');
     var found = [];
