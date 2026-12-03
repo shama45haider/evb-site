@@ -70,6 +70,7 @@ Pexels License: https://www.pexels.com/license/
 | `burberry-check-crossbody-bag.webp` | Burberry check crossbody bag on a stack of Burberry check scarves | Johnathan Kaufman | https://unsplash.com/photos/a-burberst-purse-sitting-on-top-of-a-stack-of-books-OPKsp1ubRz8 | Unsplash | 2026-11-12 |
 | `burberry-store-trench-window.webp` | Burberry store at night with trench coats in the windows | Joshua Lawrence | https://unsplash.com/photos/brown-wooden-door-with-black-steel-gate-HEeMAEpZW5g | Unsplash | 2026-11-12 |
 | `burberry-check-scarf.webp` | Woman in a red jacket wearing a Burberry check scarf | Daniel Stenholm | https://unsplash.com/photos/a-woman-wearing-a-red-jacket-and-scarf-0J7yD1fMeqI | Unsplash | 2026-11-12 |
+| `jeweler-inspecting-gemstone.webp` | Jeweler inspecting a blue stone through a loupe at his workbench (the jeweler pop-up) | Nestor Cortez | https://www.pexels.com/photo/a-man-inspecting-a-gemstone-955525/ | Pexels | 2026-12-03 |
 
 Unsplash usernames link as `https://unsplash.com/@<username>`.
 
