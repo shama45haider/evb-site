@@ -61,6 +61,7 @@
 <g:additional_image_link>https://items-images-production.s3.us-west-2.amazonaws.com/files/454799e67613eb3573f7130cd3c302a06f088265/original.jpeg</g:additional_image_link>
 <g:availability>in_stock</g:availability>
 <g:price>150.00 USD</g:price>
+<g:sale_price>142.50 USD</g:sale_price>
 <g:condition>new</g:condition>
 <g:brand>Vale</g:brand>
 <g:identifier_exists>no</g:identifier_exists>
@@ -83,6 +84,7 @@
 <g:additional_image_link>https://items-images-production.s3.us-west-2.amazonaws.com/files/c710a3c8cd0572787eaa763bbd80a55970db6849/original.jpeg</g:additional_image_link>
 <g:availability>in_stock</g:availability>
 <g:price>225.00 USD</g:price>
+<g:sale_price>211.50 USD</g:sale_price>
 <g:condition>new</g:condition>
 <g:brand>Lost</g:brand>
 <g:identifier_exists>no</g:identifier_exists>
@@ -127,7 +129,6 @@
 <g:additional_image_link>https://items-images-production.s3.us-west-2.amazonaws.com/files/63072fe96362b38eff8aca6713a5cdb2765ed32b/original.jpeg</g:additional_image_link>
 <g:availability>in_stock</g:availability>
 <g:price>150.00 USD</g:price>
-<g:sale_price>139.50 USD</g:sale_price>
 <g:condition>new</g:condition>
 <g:brand>Denim Tears</g:brand>
 <g:identifier_exists>no</g:identifier_exists>
@@ -168,7 +169,6 @@
 <g:additional_image_link>https://items-images-production.s3.us-west-2.amazonaws.com/files/5c5b53c4284cbc871a0b203a5a9bed8b28351686/original.jpeg</g:additional_image_link>
 <g:availability>in_stock</g:availability>
 <g:price>60.00 USD</g:price>
-<g:sale_price>55.20 USD</g:sale_price>
 <g:condition>used</g:condition>
 <g:brand>Vale</g:brand>
 <g:identifier_exists>no</g:identifier_exists>
@@ -262,7 +262,6 @@ Tags attached. Unisex. Color: Grey. Checked in-house at East Village Buyers, 39 
 <g:image_link>https://items-images-production.s3.us-west-2.amazonaws.com/files/90b2e2a7492d31af627feac58b27e13c1159a714/original.jpeg</g:image_link>
 <g:availability>in_stock</g:availability>
 <g:price>210.00 USD</g:price>
-<g:sale_price>199.50 USD</g:sale_price>
 <g:condition>new</g:condition>
 <g:brand>SB Studios</g:brand>
 <g:identifier_exists>no</g:identifier_exists>
@@ -287,7 +286,6 @@ Tags attached. Unisex. Color: Grey. Checked in-house at East Village Buyers, 39 
 <g:image_link>https://items-images-production.s3.us-west-2.amazonaws.com/files/90b2e2a7492d31af627feac58b27e13c1159a714/original.jpeg</g:image_link>
 <g:availability>in_stock</g:availability>
 <g:price>210.00 USD</g:price>
-<g:sale_price>199.50 USD</g:sale_price>
 <g:condition>new</g:condition>
 <g:brand>SB Studios</g:brand>
 <g:identifier_exists>no</g:identifier_exists>
@@ -312,7 +310,6 @@ Tags attached. Unisex. Color: Grey. Checked in-house at East Village Buyers, 39 
 <g:image_link>https://items-images-production.s3.us-west-2.amazonaws.com/files/90b2e2a7492d31af627feac58b27e13c1159a714/original.jpeg</g:image_link>
 <g:availability>in_stock</g:availability>
 <g:price>210.00 USD</g:price>
-<g:sale_price>199.50 USD</g:sale_price>
 <g:condition>new</g:condition>
 <g:brand>SB Studios</g:brand>
 <g:identifier_exists>no</g:identifier_exists>
@@ -409,6 +406,7 @@ Tags attached. Unisex. Color: Black. Checked in-house at East Village Buyers, 39
 <g:image_link>https://items-images-production.s3.us-west-2.amazonaws.com/files/8c0beca6babc889eef17c019acbbdb2a00dee01f/original.jpeg</g:image_link>
 <g:availability>in_stock</g:availability>
 <g:price>210.00 USD</g:price>
+<g:sale_price>195.30 USD</g:sale_price>
 <g:condition>new</g:condition>
 <g:brand>SB Studios</g:brand>
 <g:identifier_exists>no</g:identifier_exists>
@@ -433,6 +431,7 @@ Tags attached. Unisex. Color: Black. Checked in-house at East Village Buyers, 39
 <g:image_link>https://items-images-production.s3.us-west-2.amazonaws.com/files/8c0beca6babc889eef17c019acbbdb2a00dee01f/original.jpeg</g:image_link>
 <g:availability>in_stock</g:availability>
 <g:price>210.00 USD</g:price>
+<g:sale_price>195.30 USD</g:sale_price>
 <g:condition>new</g:condition>
 <g:brand>SB Studios</g:brand>
 <g:identifier_exists>no</g:identifier_exists>
@@ -457,6 +456,7 @@ Tags attached. Unisex. Color: Black. Checked in-house at East Village Buyers, 39
 <g:image_link>https://items-images-production.s3.us-west-2.amazonaws.com/files/8c0beca6babc889eef17c019acbbdb2a00dee01f/original.jpeg</g:image_link>
 <g:availability>in_stock</g:availability>
 <g:price>210.00 USD</g:price>
+<g:sale_price>195.30 USD</g:sale_price>
 <g:condition>new</g:condition>
 <g:brand>SB Studios</g:brand>
 <g:identifier_exists>no</g:identifier_exists>
@@ -553,7 +553,7 @@ Tags attached. Unisex. Color: Blue. Checked in-house at East Village Buyers, 39 
 <g:image_link>https://items-images-production.s3.us-west-2.amazonaws.com/files/3a77a87ab3ddc56cf0d571384e2cc8352c1c17fa/original.jpeg</g:image_link>
 <g:availability>in_stock</g:availability>
 <g:price>210.00 USD</g:price>
-<g:sale_price>199.50 USD</g:sale_price>
+<g:sale_price>197.40 USD</g:sale_price>
 <g:condition>new</g:condition>
 <g:brand>Stain Bandz</g:brand>
 <g:identifier_exists>no</g:identifier_exists>
@@ -578,7 +578,7 @@ Tags attached. Unisex. Color: Blue. Checked in-house at East Village Buyers, 39 
 <g:image_link>https://items-images-production.s3.us-west-2.amazonaws.com/files/3a77a87ab3ddc56cf0d571384e2cc8352c1c17fa/original.jpeg</g:image_link>
 <g:availability>in_stock</g:availability>
 <g:price>210.00 USD</g:price>
-<g:sale_price>199.50 USD</g:sale_price>
+<g:sale_price>197.40 USD</g:sale_price>
 <g:condition>new</g:condition>
 <g:brand>Stain Bandz</g:brand>
 <g:identifier_exists>no</g:identifier_exists>
@@ -603,7 +603,7 @@ Tags attached. Unisex. Color: Blue. Checked in-house at East Village Buyers, 39 
 <g:image_link>https://items-images-production.s3.us-west-2.amazonaws.com/files/3a77a87ab3ddc56cf0d571384e2cc8352c1c17fa/original.jpeg</g:image_link>
 <g:availability>in_stock</g:availability>
 <g:price>210.00 USD</g:price>
-<g:sale_price>199.50 USD</g:sale_price>
+<g:sale_price>197.40 USD</g:sale_price>
 <g:condition>new</g:condition>
 <g:brand>Stain Bandz</g:brand>
 <g:identifier_exists>no</g:identifier_exists>
@@ -628,7 +628,7 @@ Tags attached. Unisex. Color: Blue. Checked in-house at East Village Buyers, 39 
 <g:image_link>https://items-images-production.s3.us-west-2.amazonaws.com/files/3a77a87ab3ddc56cf0d571384e2cc8352c1c17fa/original.jpeg</g:image_link>
 <g:availability>in_stock</g:availability>
 <g:price>210.00 USD</g:price>
-<g:sale_price>199.50 USD</g:sale_price>
+<g:sale_price>197.40 USD</g:sale_price>
 <g:condition>new</g:condition>
 <g:brand>Stain Bandz</g:brand>
 <g:identifier_exists>no</g:identifier_exists>
