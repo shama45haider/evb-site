@@ -28,7 +28,6 @@
 <g:availability>in_stock</g:availability>
 <g:quantity>1</g:quantity>
 <g:price>150.00 USD</g:price>
-<g:sale_price>142.50 USD</g:sale_price>
 <g:pickup_method>buy</g:pickup_method>
 <g:pickup_sla>same day</g:pickup_sla>
 </item>
@@ -38,7 +37,6 @@
 <g:availability>in_stock</g:availability>
 <g:quantity>1</g:quantity>
 <g:price>225.00 USD</g:price>
-<g:sale_price>211.50 USD</g:sale_price>
 <g:pickup_method>buy</g:pickup_method>
 <g:pickup_sla>same day</g:pickup_sla>
 </item>
@@ -84,6 +82,7 @@
 <g:availability>in_stock</g:availability>
 <g:quantity>1</g:quantity>
 <g:price>210.00 USD</g:price>
+<g:sale_price>195.30 USD</g:sale_price>
 <g:pickup_method>buy</g:pickup_method>
 <g:pickup_sla>same day</g:pickup_sla>
 </item>
@@ -93,6 +92,7 @@
 <g:availability>in_stock</g:availability>
 <g:quantity>1</g:quantity>
 <g:price>210.00 USD</g:price>
+<g:sale_price>195.30 USD</g:sale_price>
 <g:pickup_method>buy</g:pickup_method>
 <g:pickup_sla>same day</g:pickup_sla>
 </item>
@@ -102,6 +102,7 @@
 <g:availability>in_stock</g:availability>
 <g:quantity>1</g:quantity>
 <g:price>210.00 USD</g:price>
+<g:sale_price>195.30 USD</g:sale_price>
 <g:pickup_method>buy</g:pickup_method>
 <g:pickup_sla>same day</g:pickup_sla>
 </item>
@@ -111,6 +112,7 @@
 <g:availability>in_stock</g:availability>
 <g:quantity>1</g:quantity>
 <g:price>210.00 USD</g:price>
+<g:sale_price>197.40 USD</g:sale_price>
 <g:pickup_method>buy</g:pickup_method>
 <g:pickup_sla>same day</g:pickup_sla>
 </item>
@@ -120,6 +122,7 @@
 <g:availability>in_stock</g:availability>
 <g:quantity>1</g:quantity>
 <g:price>210.00 USD</g:price>
+<g:sale_price>197.40 USD</g:sale_price>
 <g:pickup_method>buy</g:pickup_method>
 <g:pickup_sla>same day</g:pickup_sla>
 </item>
@@ -129,6 +132,7 @@
 <g:availability>in_stock</g:availability>
 <g:quantity>1</g:quantity>
 <g:price>210.00 USD</g:price>
+<g:sale_price>197.40 USD</g:sale_price>
 <g:pickup_method>buy</g:pickup_method>
 <g:pickup_sla>same day</g:pickup_sla>
 </item>
@@ -195,6 +199,7 @@
 <g:availability>in_stock</g:availability>
 <g:quantity>1</g:quantity>
 <g:price>210.00 USD</g:price>
+<g:sale_price>195.30 USD</g:sale_price>
 <g:pickup_method>buy</g:pickup_method>
 <g:pickup_sla>same day</g:pickup_sla>
 </item>
@@ -204,6 +209,7 @@
 <g:availability>in_stock</g:availability>
 <g:quantity>1</g:quantity>
 <g:price>210.00 USD</g:price>
+<g:sale_price>195.30 USD</g:sale_price>
 <g:pickup_method>buy</g:pickup_method>
 <g:pickup_sla>same day</g:pickup_sla>
 </item>
@@ -213,6 +219,7 @@
 <g:availability>in_stock</g:availability>
 <g:quantity>1</g:quantity>
 <g:price>210.00 USD</g:price>
+<g:sale_price>195.30 USD</g:sale_price>
 <g:pickup_method>buy</g:pickup_method>
 <g:pickup_sla>same day</g:pickup_sla>
 </item>
@@ -222,7 +229,6 @@
 <g:availability>in_stock</g:availability>
 <g:quantity>1</g:quantity>
 <g:price>210.00 USD</g:price>
-<g:sale_price>197.40 USD</g:sale_price>
 <g:pickup_method>buy</g:pickup_method>
 <g:pickup_sla>same day</g:pickup_sla>
 </item>
@@ -232,7 +238,6 @@
 <g:availability>in_stock</g:availability>
 <g:quantity>1</g:quantity>
 <g:price>210.00 USD</g:price>
-<g:sale_price>197.40 USD</g:sale_price>
 <g:pickup_method>buy</g:pickup_method>
 <g:pickup_sla>same day</g:pickup_sla>
 </item>
@@ -242,7 +247,6 @@
 <g:availability>in_stock</g:availability>
 <g:quantity>1</g:quantity>
 <g:price>210.00 USD</g:price>
-<g:sale_price>197.40 USD</g:sale_price>
 <g:pickup_method>buy</g:pickup_method>
 <g:pickup_sla>same day</g:pickup_sla>
 </item>
@@ -252,7 +256,6 @@
 <g:availability>in_stock</g:availability>
 <g:quantity>1</g:quantity>
 <g:price>210.00 USD</g:price>
-<g:sale_price>197.40 USD</g:sale_price>
 <g:pickup_method>buy</g:pickup_method>
 <g:pickup_sla>same day</g:pickup_sla>
 </item>
